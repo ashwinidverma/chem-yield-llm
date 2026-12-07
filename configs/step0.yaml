@@ -1,0 +1,22 @@
+# Step 0: pipeline smoke test (LoRA on Qwen2.5-0.5B, free Colab T4)
+data:
+  url: https://raw.githubusercontent.com/rxn4chemistry/rxn_yields/master/data/Buchwald-Hartwig/Dreher_and_Doyle_input_data.xlsx
+  sheet: 0
+  test_fraction: 0.1
+  seed: 42
+model:
+  name: Qwen/Qwen2.5-0.5B
+  max_len: 384
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+train:
+  batch_size: 8
+  grad_accum: 2
+  lr: 2.0e-4
+  warmup_steps: 20
+  max_steps: 300
+  save_steps: 50
+  fp16: true
